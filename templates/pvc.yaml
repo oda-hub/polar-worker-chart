@@ -1,0 +1,33 @@
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: polar-data-nfs
+spec:
+  accessModes:
+  - ReadOnlyMany
+  capacity:
+    storage: 2Gi
+  mountOptions:
+  - vers=3
+  - nolock
+  nfs:
+    path: {{ .Values.data_server.path_prefix }}
+    server: {{ .Values.data_server.nfs_server }}
+    readOnly: true
+  persistentVolumeReclaimPolicy: Retain
+
+---
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: polar-data-nfs
+spec:
+  storageClassName: "" # Empty string must be explicitly set otherwise default StorageClass will be set
+  volumeName: polar-data-nfs
+  accessModes:
+  - ReadOnlyMany
+  resources:
+    requests:
+      storage: 2Gi
